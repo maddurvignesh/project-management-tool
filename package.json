@@ -1,0 +1,13 @@
+{
+  "name": "project-management-tool",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "cd client && npm ci && npm run build",
+    "start": "cd server && npm ci && npm start",
+    "render-start": "npm run build && npm run start"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
