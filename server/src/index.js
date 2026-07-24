@@ -5,7 +5,7 @@ import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB } from './config/db.js';
-import { PORT } from './config/env.js';
+import { PORT, CLIENT_ORIGIN } from './config/env.js';
 import { setupSocket } from './socket/index.js';
 
 import authRoutes from './routes/auth.js';
@@ -17,10 +17,10 @@ import notificationRoutes from './routes/notifications.js';
 const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
-  cors: { origin: '*', methods: ['GET', 'POST', 'PUT', 'DELETE'] },
+  cors: { origin: CLIENT_ORIGIN, methods: ['GET', 'POST', 'PUT', 'DELETE'] },
 });
 
-app.use(cors());
+app.use(cors({ origin: CLIENT_ORIGIN }));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);

@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "cd client && npm ci && npm run build",
-    "start": "cd server && npm ci && npm start",
+    "postinstall": "cd server && npm install && cd ../client && npm install",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
     "render-start": "npm run build && npm run start"
   },
   "engines": {
