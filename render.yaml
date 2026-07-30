@@ -13,7 +13,6 @@ services:
       - key: NODE_ENV
         value: production
       - key: CLIENT_ORIGIN
-        fromService:
-          type: web
+        value: https://taskflow.onrender.com
           name: taskflow
           envVarKey: RENDER_EXTERNAL_URL
