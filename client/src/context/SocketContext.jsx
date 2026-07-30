@@ -1,22 +1,16 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
-import { useAuth } from './AuthContext';
 
 const SocketContext = createContext(null);
 
 export function SocketProvider({ children }) {
-  const { user } = useAuth();
   const [socket, setSocket] = useState(null);
 
   useEffect(() => {
-    if (!user) { setSocket(null); return; }
-    const token = localStorage.getItem('token');
-    const s = io('/', { auth: { token } });
-    s.on('connect', () => {});
-    s.on('connect_error', (err) => console.error('Socket error:', err.message));
+    const s = io('/');
     setSocket(s);
     return () => s.close();
-  }, [user]);
+  }, []);
 
   return (
     <SocketContext.Provider value={socket}>

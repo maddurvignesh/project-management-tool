@@ -1,16 +1,14 @@
 import { useState, useEffect } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { projects as projectsApi } from '../services/api';
 import NotificationBell from '../components/NotificationBell';
 import {
-  IconPlus, IconSun, IconMoon, IconLogout, IconGrid,
+  IconPlus, IconSun, IconMoon, IconGrid,
   IconClipboard, IconUser, IconArrowRight, IconX, IconMenu
 } from '../components/Icons';
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
   const { dark, toggle } = useTheme();
   const toast = useToast();
   const [projects, setProjects] = useState([]);
@@ -74,15 +72,7 @@ export default function Dashboard() {
             <button onClick={toggle} className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors">
               {dark ? <IconSun /> : <IconMoon />}
             </button>
-            <div className="flex items-center gap-2 pl-3 border-l border-[rgb(var(--color-border))]">
-              <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
-                {user?.username?.[0]?.toUpperCase()}
-              </div>
-              <span className="text-sm font-medium text-[rgb(var(--color-text))]">{user?.username}</span>
-              <button onClick={logout} className="p-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/30 text-gray-400 hover:text-red-500 transition-colors" title="Logout">
-                <IconLogout />
-              </button>
-            </div>
+
           </div>
 
           <button className="sm:hidden p-2" onClick={() => setMenuOpen(!menuOpen)}>
@@ -93,16 +83,9 @@ export default function Dashboard() {
         {/* Mobile menu */}
         {menuOpen && (
           <div className="sm:hidden border-t border-[rgb(var(--color-border))] p-4 flex flex-col gap-3 animate-fade-in">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
-                {user?.username?.[0]?.toUpperCase()}
-              </div>
-              <span className="text-sm font-medium">{user?.username}</span>
-            </div>
             <div className="flex items-center gap-2">
               <NotificationBell />
               <button onClick={toggle} className="btn-ghost p-2">{dark ? <IconSun /> : <IconMoon />}</button>
-              <button onClick={logout} className="btn-ghost text-red-500 flex items-center gap-2"><IconLogout /> Logout</button>
             </div>
           </div>
         )}
@@ -199,7 +182,7 @@ export default function Dashboard() {
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm">
                     {p.name[0]?.toUpperCase()}
                   </div>
-                  {p.owner?._id === user?._id && (
+                  {(
                     <button
                       onClick={() => handleDelete(p._id, p.name)}
                       className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-gray-400 hover:text-red-500 transition-all"

@@ -16,4 +16,3 @@ export const PORT = process.env.PORT || 5000;
 export const JWT_SECRET = process.env.JWT_SECRET || 'fallback-dev-secret';
 export const MONGO_URI = process.env.MONGO_URI || null;
 export const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:3000';
-export const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:3000';

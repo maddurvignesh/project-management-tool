@@ -1,16 +1,15 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { useSocket } from '../context/SocketContext';
-import { auth as authApi, projects as projectsApi, tasks as tasksApi } from '../services/api';
+import { projects as projectsApi, tasks as tasksApi } from '../services/api';
 import TaskCard from '../components/TaskCard';
 import TaskModal from '../components/TaskModal';
 import NotificationBell from '../components/NotificationBell';
 import {
-  IconPlus, IconSun, IconMoon, IconLogout, IconSearch,
+  IconPlus, IconSun, IconMoon, IconSearch,
   IconFilter, IconX, IconUser, IconArrowRight, IconMenu,
-  IconActivity, IconMore
+  IconMore
 } from '../components/Icons';
 
 const COLUMNS = [
@@ -20,7 +19,6 @@ const COLUMNS = [
 ];
 
 export default function Board({ projectId }) {
-  const { user, logout } = useAuth();
   const { dark, toggle } = useTheme();
   const toast = useToast();
   const socket = useSocket();
@@ -33,8 +31,7 @@ export default function Board({ projectId }) {
   const [search, setSearch] = useState('');
   const [filterPriority, setFilterPriority] = useState('all');
   const [filterAssignee, setFilterAssignee] = useState('all');
-  const [showMembers, setShowMembers] = useState(false);
-  const [addMemberEmail, setAddMemberEmail] = useState('');
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [draggedTask, setDraggedTask] = useState(null);
@@ -118,21 +115,6 @@ export default function Board({ projectId }) {
     }
   };
 
-  const handleAddMember = async (e) => {
-    e.preventDefault();
-    if (!addMemberEmail.trim()) return;
-    try {
-      const users = await authApi.search(addMemberEmail);
-      if (users.length === 0) { toast?.error('No user found with that email'); return; }
-      const updated = await projectsApi.addMember(projectId, users[0]._id);
-      setProject(updated);
-      setAddMemberEmail('');
-      toast?.success(`Added ${users[0].username} to project`);
-    } catch (err) {
-      toast?.error(err.message);
-    }
-  };
-
   const handleRemoveMember = async (memberId) => {
     try {
       const updated = await projectsApi.removeMember(projectId, memberId);
@@ -143,7 +125,6 @@ export default function Board({ projectId }) {
     }
   };
 
-  const isOwner = project?.owner?._id === user?._id;
 
   if (loading) {
     return (
@@ -191,18 +172,7 @@ export default function Board({ projectId }) {
               <button onClick={toggle} className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors">
                 {dark ? <IconSun /> : <IconMoon />}
               </button>
-              <button onClick={() => setShowMembers(!showMembers)} className="btn-ghost text-sm flex items-center gap-1.5">
-                <IconUser className="w-4 h-4" />
-                <span>{project?.members?.length || 0}</span>
-              </button>
-              <div className="flex items-center gap-2 pl-3 border-l border-[rgb(var(--color-border))]">
-                <div className="w-7 h-7 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
-                  {user?.username?.[0]?.toUpperCase()}
-                </div>
-                <button onClick={logout} className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-gray-400 hover:text-red-500 transition-colors" title="Logout">
-                  <IconLogout className="w-4 h-4" />
-                </button>
-              </div>
+
             </div>
 
             <button className="sm:hidden p-1" onClick={() => setMenuOpen(!menuOpen)}>
@@ -250,50 +220,11 @@ export default function Board({ projectId }) {
           <div className="sm:hidden border-t border-[rgb(var(--color-border))] p-4 flex flex-wrap gap-3 animate-fade-in">
             <NotificationBell />
             <button onClick={toggle} className="btn-ghost p-2">{dark ? <IconSun /> : <IconMoon />}</button>
-            <button onClick={() => setShowMembers(!showMembers)} className="btn-ghost text-sm">Members ({project?.members?.length})</button>
-            <button onClick={logout} className="btn-ghost text-red-500 text-sm flex items-center gap-1"><IconLogout className="w-4 h-4" /> Logout</button>
+
           </div>
         )}
       </header>
 
-      {/* Members panel */}
-      {showMembers && (
-        <div className="shrink-0 border-b border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface))] animate-slide-up">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-semibold text-sm">Project Members</h3>
-              <button onClick={() => setShowMembers(false)} className="text-gray-400 hover:text-gray-600"><IconX className="w-4 h-4" /></button>
-            </div>
-            <div className="flex flex-wrap gap-2 mb-3">
-              {project?.members?.map((m) => (
-                <div key={m._id} className="flex items-center gap-2 bg-gray-100 dark:bg-slate-700 rounded-full px-3 py-1.5 text-sm">
-                  <div className="w-6 h-6 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white text-[10px] font-bold">
-                    {m.username?.[0]?.toUpperCase()}
-                  </div>
-                  <span>{m.username}</span>
-                  {m._id === project?.owner?._id && <span className="text-[10px] text-indigo-500 font-medium">(Owner)</span>}
-                  {isOwner && m._id !== user?._id && (
-                    <button onClick={() => handleRemoveMember(m._id)} className="text-gray-400 hover:text-red-500 ml-1">
-                      <IconX className="w-3 h-3" />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-            {isOwner && (
-              <form onSubmit={handleAddMember} className="flex gap-2">
-                <input
-                  className="input-field py-1.5 text-sm flex-1 max-w-xs"
-                  placeholder="Enter member email..."
-                  value={addMemberEmail}
-                  onChange={(e) => setAddMemberEmail(e.target.value)}
-                />
-                <button type="submit" className="btn-primary text-sm py-1.5">Add</button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* New task modal */}
       {showNewTask && (

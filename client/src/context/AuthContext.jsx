@@ -1,42 +1,12 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-import { auth as authApi } from '../services/api';
+import { createContext, useContext } from 'react';
 
 const AuthContext = createContext(null);
 
+const GUEST_USER = { _id: 'guest', username: 'Guest', email: 'guest@taskflow.local' };
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (!token) { setLoading(false); return; }
-    authApi.me()
-      .then(setUser)
-      .catch(() => localStorage.removeItem('token'))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const login = async (data) => {
-    const res = await authApi.login(data);
-    localStorage.setItem('token', res.token);
-    setUser(res.user);
-    return res;
-  };
-
-  const register = async (data) => {
-    const res = await authApi.register(data);
-    localStorage.setItem('token', res.token);
-    setUser(res.user);
-    return res;
-  };
-
-  const logout = () => {
-    localStorage.removeItem('token');
-    setUser(null);
-  };
-
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user: GUEST_USER, loading: false }}>
       {children}
     </AuthContext.Provider>
   );

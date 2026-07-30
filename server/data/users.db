@@ -1,7 +1,11 @@
 {"username":"testuser123","email":"test123@test.com","password":"$2a$12$8GJYYkHKMkqlQNcBa.Fki.k9bBfCztrldrFeWIzuux7J9T0BpwAjy","avatar":"","createdAt":{"$$date":1784904312197},"updatedAt":{"$$date":1784904312197},"_id":"4C3MHfAM6ZpZ2qmr"}
 {"username":"testuser","email":"test@test.com","password":"$2a$12$Ilj8M1t9BhTNLmCC0GuLMOHOl8ypWtjYOuiCKb.1topRFBEdmL0DK","avatar":"","createdAt":{"$$date":1784904701592},"updatedAt":{"$$date":1784904701592},"_id":"KdpUshxt3kB35VD6"}
 {"username":"testverify","email":"testverify@test.com","password":"$2a$12$ACm34bXcFFu0OWJ6SLV6TeXR8K/sL7YwZ9ruhV7OCGjGGv5Fp315m","avatar":"","createdAt":{"$$date":1784904866387},"updatedAt":{"$$date":1784904866387},"_id":"VmZo89KknLUmuWPw"}
+{"username":"debuguser","email":"debug@test.com","password":"$2a$12$Rca1mwTyqnhN6126ZlUSLuD6ErUmVgx4BkkPFE45TVgK25pHTN5BC","avatar":"","createdAt":{"$$date":1784905028176},"updatedAt":{"$$date":1784905028176},"_id":"eQGnUz0dvR8PKLLv"}
+{"username":"admin1","email":"maddurvignesh@gmail.com","password":"$2a$12$damoNEDkQyf.2pffMa6Fm.qYIMC3ZxXUAMBB/yqZ7iAKRzJabhWde","avatar":"","createdAt":{"$$date":1785005624393},"updatedAt":{"$$date":1785005624393},"_id":"mWXhHE9qpIeJDxQg"}
 {"username":"admin","email":"maddurvignesh059@gmail.com","password":"$2a$12$fXW0gyOzxXlFMQtvr4hPOekjYIW7EI2fqGRPElANx.IIBG/LyNv7O","avatar":"","createdAt":{"$$date":1784886852774},"updatedAt":{"$$date":1784886852774},"_id":"t8SOWtZCyHMZ5M0S"}
+{"username":"demo","email":"demo@demo.com","password":"$2a$12$JxTzFEHztRoZqSLGs/q3C.rNHZLj18dE2VNPNExWmyTXFu5wBXDd2","avatar":"","createdAt":{"$$date":1785005716419},"updatedAt":{"$$date":1785005716419},"_id":"wX3JhtPgouKv4hlD"}
 {"$$indexCreated":{"fieldName":"username","unique":true,"sparse":false}}
 {"$$indexCreated":{"fieldName":"email","unique":true,"sparse":false}}
-{"username":"debuguser","email":"debug@test.com","password":"$2a$12$Rca1mwTyqnhN6126ZlUSLuD6ErUmVgx4BkkPFE45TVgK25pHTN5BC","avatar":"","createdAt":{"$$date":1784905028176},"updatedAt":{"$$date":1784905028176},"_id":"eQGnUz0dvR8PKLLv"}
+{"$$indexCreated":{"fieldName":"username","unique":true}}
+{"$$indexCreated":{"fieldName":"email","unique":true}}
